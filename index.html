@@ -77,30 +77,34 @@ function pickW(list) { // [valor, peso]
 const COUNTRIES = [
   ['Brasil', 30], ['Argentina', 5], ['Portugal', 4], ['Rússia', 7], ['Ucrânia', 5], ['Suécia', 5],
   ['Dinamarca', 6], ['França', 6], ['Alemanha', 3], ['Polônia', 4], ['EUA', 4], ['Mongólia', 4],
-  ['Cazaquistão', 3], ['Finlândia', 3],
+  ['Cazaquistão', 3], ['Finlândia', 3], ['Turquia', 3], ['Israel', 2],
 ];
 const ROLES = [['AWPer', 3], ['Entry', 3], ['IGL', 2], ['Suporte', 2], ['Lurker', 2], ['Rifler', 3]];
 
 // times: [nome, cor, nível, região, era]
 // nível: 1 elite · 2 tier 2 · 3 zoeira | região: br, ar, int | era: a = atual, c = clássico
+// elite = top 15 do ranking mundial da HLTV de 7/12/2026
 const TEAMS = [
-  // elite atual
-  ['Vitality','#f5c400',1,'int','a'], ['Spirit','#3a3a3a',1,'int','a'], ['MOUZ','#d5002d',1,'int','a'], ['FaZe','#d8121b',1,'int','a'],
-  ['G2','#222222',1,'int','a'], ['NAVI','#f5d000',1,'int','a'], ['The MongolZ','#b5121b',1,'int','a'], ['Falcons','#0d7a4e',1,'int','a'],
-  ['Aurora','#1f6feb',1,'int','a'], ['FURIA','#111111',1,'br','a'],
+  // elite atual (top 15 HLTV, 7/12/2026)
+  ['FURIA','#111111',1,'br','a'], ['MOUZ','#d5002d',1,'int','a'], ['Spirit','#3a3a3a',1,'int','a'], ['Vitality','#f5c400',1,'int','a'],
+  ['Falcons','#0d7a4e',1,'int','a'], ['Aurora','#1f6feb',1,'int','a'], ['BETBOOM','#e3001b',1,'int','a'], ['NAVI','#f5d000',1,'int','a'],
+  ['FUT','#0a84c6',1,'int','a'], ['The MongolZ','#b5121b',1,'int','a'], ['Nemiga','#c0392b',1,'int','a'], ['G2','#222222',1,'int','a'],
+  ['1win','#1e63d6',1,'int','a'], ['PARIVISION','#7b1fa2',1,'int','a'], ['Legacy','#c9a227',1,'br','a'],
   // tier 2 atual, internacionais
-  ['Astralis','#c8102e',2,'int','a'], ['Liquid','#0b2341',2,'int','a'], ['Virtus.pro','#ff6b00',2,'int','a'], ['3DMAX','#3a0ca3',2,'int','a'],
-  ['Heroic','#0f6a3a',2,'int','a'], ['GamerLegion','#5b1fa8',2,'int','a'], ['Complexity','#0a2a66',2,'int','a'], ['BIG','#111111',2,'int','a'],
-  ['Eternal Fire','#e0262b',2,'int','a'], ['Fnatic','#ff5900',2,'int','a'], ['Ninjas in Pyjamas','#1b1b1b',2,'int','a'], ['Cloud9','#1a8ad6',2,'int','a'],
-  ['ENCE','#1d3e8a',2,'int','a'], ['Monte','#2c3e50',2,'int','a'], ['TYLOO','#e60012',2,'int','a'], ['Lynn Vision','#0b5394',2,'int','a'],
-  ['FlyQuest','#2e7d32',2,'int','a'], ['M80','#e91e63',2,'int','a'], ['Wildcard','#455a64',2,'int','a'], ['Nemiga','#c0392b',2,'int','a'],
-  ['SAW','#d35400',2,'int','a'], ['Apeks','#f39c12',2,'int','a'], ['B8','#333333',2,'int','a'], ['PARIVISION','#7b1fa2',2,'int','a'],
-  ['Passion UA','#ff4081',2,'int','a'], ['HOTU','#b71c1c',2,'int','a'], ['Rare Atom','#009688',2,'int','a'], ['Sangal','#1565c0',2,'int','a'],
+  ['Liquid','#0b2341',2,'int','a'], ['Ninjas in Pyjamas','#1b1b1b',2,'int','a'], ['Eternal Fire','#e0262b',2,'int','a'], ['100 Thieves','#c8102e',2,'int','a'],
+  ['Astralis','#c8102e',2,'int','a'], ['FaZe','#d8121b',2,'int','a'], ['BIG','#111111',2,'int','a'], ['B8','#333333',2,'int','a'],
+  ['Heroic','#0f6a3a',2,'int','a'], ['Fnatic','#ff5900',2,'int','a'], ['HOTU','#b71c1c',2,'int','a'], ['GamerLegion','#5b1fa8',2,'int','a'],
+  ['FlyQuest','#2e7d32',2,'int','a'], ['TYLOO','#e60012',2,'int','a'], ['M80','#e91e63',2,'int','a'], ['Envy','#2f3fa0',2,'int','a'],
+  ['SINNERS','#1f1f1f',2,'int','a'], ['Lynn Vision','#0b5394',2,'int','a'], ['Alliance','#c79a1e',2,'int','a'], ['Sangal','#1565c0',2,'int','a'],
+  ['NRG','#e8541c',2,'int','a'], ['Wildcard','#455a64',2,'int','a'], ['5star','#d89a00',2,'int','a'], ['BC.Game','#1fa64a',2,'int','a'],
+  ['SAW','#d35400',2,'int','a'], ['KOI','#5e2a84',2,'int','a'], ['Virtus.pro','#ff6b00',2,'int','a'], ['3DMAX','#3a0ca3',2,'int','a'],
+  ['Complexity','#0a2a66',2,'int','a'], ['Cloud9','#1a8ad6',2,'int','a'], ['ENCE','#1d3e8a',2,'int','a'], ['Monte','#2c3e50',2,'int','a'],
+  ['Apeks','#f39c12',2,'int','a'], ['Passion UA','#ff4081',2,'int','a'], ['Rare Atom','#009688',2,'int','a'],
   // tier 2 atual, Brasil e Argentina
-  ['paiN','#d1131c',2,'br','a'], ['MIBR','#1b1b1b',2,'br','a'], ['Imperial','#0d6b3d',2,'br','a'], ['Legacy','#c9a227',2,'br','a'],
-  ['Fluxo','#6b2bd6',2,'br','a'], ['ODDIK','#e85d04',2,'br','a'], ['RED Canids','#b0121b',2,'br','a'], ['Sharks','#0a6ebd',2,'br','a'],
-  ['Galorys','#f57c00',2,'br','a'], ['Case Esports','#1976d2',2,'br','a'], ['O Plano','#2e7d32',2,'br','a'],
-  ['9z','#2d2d2d',2,'ar','a'], ['Bestia','#8e24aa',2,'ar','a'],
+  ['MIBR','#1b1b1b',2,'br','a'], ['DENDELE','#0f8a5f',2,'br','a'], ['Imperial','#0d6b3d',2,'br','a'], ['paiN','#d1131c',2,'br','a'],
+  ['BARCA','#a50044',2,'br','a'], ['Galorys','#f57c00',2,'br','a'], ['Fluxo','#6b2bd6',2,'br','a'], ['ODDIK','#e85d04',2,'br','a'],
+  ['RED Canids','#b0121b',2,'br','a'], ['Sharks','#0a6ebd',2,'br','a'], ['Case Esports','#1976d2',2,'br','a'], ['O Plano','#2e7d32',2,'br','a'],
+  ['9z','#2d2d2d',2,'ar','a'], ['Bestia','#8e24aa',2,'ar','a'], ['ShindeN','#3d3d3d',2,'ar','a'],
   // clássicos do Brasil
   ['SK Gaming','#1565c0',1,'br','c'], ['Luminosity','#3949ab',1,'br','c'], ['Immortals','#2e2e2e',2,'br','c'], ['Keyd Stars','#c62828',2,'br','c'],
   ['Games Academy','#1e88e5',2,'br','c'], ['Tempo Storm','#2e7d32',2,'br','c'], ['Team oNe','#333333',2,'br','c'], ['Kabum','#ff6f00',2,'br','c'],
@@ -115,6 +119,38 @@ const TEAMS = [
   ['Amigos do Discord','#5865f2',3,'br','a'], ['Time da lan house','#2f7d32',3,'br','a'], ['Os Pinados FC','#8d6e63',3,'br','a'],
   ['Família Retake','#546e7a',3,'br','a'],
 ];
+// elencos: atuais = HLTV 7/12/2026; clássicos = a formação mais lembrada. Sorteia o parceiro do auge.
+const ROSTERS = {
+  'FURIA': 'FalleN yuurih YEKINDAR KSCERATO molodoy', 'MOUZ': 'torzsi Spinx xertioN PR xelex', 'Spirit': 'sh1ro magixx tN1R zont1x donk',
+  'Vitality': 'apEX ropz ZywOo flameZ mezii', 'Falcons': 'karrigan NiKo TeSeS m0NESY kyousuke', 'Aurora': 'XANTARES woxic Jimpphat kyxsan Wicadia',
+  'BETBOOM': 'Boombl4 zorte S1ren d1Ledez Magnojez', 'NAVI': 'Aleksib iM b1t w0nderful makazze', 'FUT': 'SunPayus xfl0ud dem0n Krabeni dziugss',
+  'The MongolZ': 'nin9 bLitz Techno 910 cobrazera', 'Nemiga': 'KaiR0N- Xant3r robo khaN syph0', 'G2': 'huNter- NertZ r1nkle HeavyGod MATYS',
+  '1win': 'Ax1Le nafany BELCHONOKK fame ArtFr0st', 'PARIVISION': 'HObbit FL1T Jame xiELO zweih', 'Legacy': 'arT dumau latto try',
+  'Liquid': 'NAF EliGE malbsMd JT Jorko', 'Ninjas in Pyjamas': 'stavn sjuush Krimbo adamb xKacpersky', 'MIBR': 'LNZ nqz insani venomzera tomaszin',
+  '9z': 'max dgt luchov HUASOPEEK', 'Eternal Fire': 'MisteM regali soulfly Kvem jottAAA', '100 Thieves': 'device rain Gizmy sirah poiii',
+  'Astralis': 'phzy siuhy Staehr ryu', 'FaZe': 'frozen Twistzz Neityu jcobbb JBOEN', 'BIG': 'tabseN JDC faveN blameF gr1ks',
+  'B8': 'alex666 npl kensizor esenthial s1zzi', 'Heroic': 'Brollan nilo susp MartinezSa Chr1zN', 'Fnatic': 'fEAR jambo jackasmo cairne mazay',
+  'HOTU': 'n0rb3r7 kade0 mizu dwushka frontales', 'GamerLegion': 'REZ shalfey Tauson FL4MUS hypex', 'FlyQuest': 'jks aliStair INS Vexite nettik',
+  'TYLOO': 'JamYoung Jee Mercury L1haNg Zero', 'M80': 'slaxz- Swisher s1n JBa Lake', 'Envy': 'Maka Lucky misutaaa Kursy Graviti',
+  'SINNERS': 'beastik SHOCK MoDo kisserek stressarN', 'DENDELE': 'gafolo koala maxxkor rdnzao doc', 'Lynn Vision': 'Westmelon z4KR Starry EmiliaQAQ C4LLM3SU3',
+  'Alliance': 'twist eraa bobeksde upE avid', 'Sangal': 'adamS bnox puuha R4DYX Joey', 'Imperial': 'chelo VINI decenty noway saadzin',
+  'NRG': 'nitr0 Sonic hallzerk Grim Jeorge', 'Wildcard': 'nEMANHA Cxzi reck HexT', '5star': 'NEUZ rate clouden ariucle hoolig4n',
+  'BC.Game': 's1mple Magisk asap Senzu mzinho', 'SAW': 'MUTiRiS story ewjerkz krazy Jayy2s', 'paiN': 'biguzera saffee snow gtw Rkzinho',
+  'KOI': 'alex mopoz sausol dav1g Ag1l', 'ShindeN': 'tom1jed abizz ivz naz guty', 'Virtus.pro': 'mir Patsi b1st AquaRS tO0RO',
+  'Bestia': 'drop kauez cass1n buda timo', 'BARCA': 'zmb pancc Alisson happ divine', 'Galorys': 'PKL destiny detr0ittJ gbb tomate',
+  'SK Gaming': 'FalleN coldzera fer TACO fox', 'Luminosity': 'FalleN coldzera fer TACO fnx', 'Immortals': 'LUCAS1 HEN1 kNgV- boltz steelega',
+  'Tempo Storm': 'LUCAS1 HEN1 kNgV- felps SHOOWTiME', 'Gambit': 'Zeus Dosia mou AdreN Hobbit', 'EnVyUs': 'Happy kennyS apEX NBK- DEVIL',
+  'mousesports': 'karrigan ropz chrisJ woxic frozen', 'OpTic': 'NAF RUSH stanislaw tarik mixwell', 'North': 'valde MSL k0nfig aizy Magisk',
+  'Renegades': 'AZR jks jkaem Gratisfaction liazz', 'Space Soldiers': 'XANTARES paz ngiN Calyx MAJ3R', 'CLG': 'hazed tarik jdm64 FugLy reltuC',
+  'Time do primo': 'seu primo|o primo do seu primo', 'Mix da madrugada': 'um smurf|o cara que só joga de AWP', '5 do bairro': 'o vizinho|o filho do dono da padaria',
+  'Amigos do Discord': 'o cara do Discord|o mod do servidor', 'Time da lan house': 'o tio da lan|o cara que paga a ficha', 'Os Pinados FC': 'o pinado|o rei do tapa na cabeça',
+  'Família Retake': 'o retakeiro|o cara do clutch 1v5',
+};
+const mateOf = (team) => {
+  const r = ROSTERS[team]; if (!r) return null;
+  const l = r.includes('|') ? r.split('|') : r.split(' ');
+  return l[Math.floor(Math.random() * l.length)];
+};
 // peso do time: nível, era clássica e país (brasileiro cai mais em time do Brasil)
 const pickTeam = (weights, s, oldW = 1, avoid = []) => {
   const pais = s.pais?.raw;
@@ -153,7 +189,7 @@ const SLOTS = [
   { id: 'ini', label: 'ESTREIA', g: 'top', roll: () => { const a = pickW([[15,2],[16,4],[17,6],[18,6],[19,5],[20,4],[21,3],[22,2],[23,1],[25,1]]); return { text: a + ' anos', raw: a, rare: a <= 15 }; } },
   { id: 'fim', label: 'APOSENTOU', g: 'top', roll: (s) => { const ini = s.ini?.raw ?? 18; const a = Math.min(41, ini + pickW([[3,2],[5,3],[7,4],[9,4],[11,3],[13,2],[16,1],[19,1]]) + irnd(0,1)); return { text: a + ' anos', raw: a, rare: a >= 36 }; } },
   { id: 't1', label: 'ESTREOU NA', g: 'car', roll: (s) => { const t = pickTeam({ 1: 1, 2: 5, 3: 3 }, s, 0.9); return { text: t[0], raw: t, rare: t[2] === 1 }; } },
-  { id: 't2', label: 'AUGE NA', g: 'car', roll: (s) => { const t = pickTeam({ 1: 6, 2: 4, 3: 0.6 }, s, 1.3); return { text: t[0], raw: t, rare: t[2] === 1 }; } },
+  { id: 't2', label: 'AUGE NA', g: 'car', roll: (s) => { const t = pickTeam({ 1: 6, 2: 4, 3: 0.6 }, s, 1.3); return { text: t[0], raw: t, rare: t[2] === 1, mate: mateOf(t[0]) }; } },
   { id: 't3', label: 'PENDUROU O MOUSE NA', g: 'car', roll: (s) => { const t = pickTeam({ 1: 2, 2: 5, 3: 2.5 }, s, 0.9); return { text: t[0], raw: t }; } },
   { id: 'rating', label: 'RATING', g: 'st', icon: '📈', roll: () => { let r = 1.04 + (Math.random() + Math.random() + Math.random() - 1.5) * 0.22; r = Math.max(0.72, Math.min(1.42, r)); return { text: r.toFixed(2).replace('.', ','), raw: r, rare: r >= 1.25 }; } },
   { id: 'valor', label: 'MAIOR SALÁRIO/ANO', g: 'st', icon: '💰', roll: () => { const v = Math.round(Math.exp(rnd(Math.log(12000), Math.log(2400000))) / 1000) * 1000; return { text: fmtUSD(v), raw: v, rare: v >= 1000000 }; } },
@@ -292,6 +328,8 @@ function flag(name, x, y, w, h) {
     case 'Polônia': hs(['#fff', '#dc143c']); break;
     case 'EUA': for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#fff' : '#b22234'; ctx.fillRect(x, y + i * h / 7, w, h / 7 + 1); } ctx.fillStyle = '#3c3b6e'; ctx.fillRect(x, y, w * .45, h * .55); break;
     case 'Mongólia': vs(['#c4272f', '#015197', '#c4272f']); ctx.fillStyle = '#f9cf02'; ctx.fillRect(x + w * .12, y + h * .25, w * .09, h * .5); break;
+    case 'Turquia': ctx.fillStyle = '#e30a17'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + w * .4, y + h / 2, h * .26, 0, 7); ctx.fill(); ctx.fillStyle = '#e30a17'; ctx.beginPath(); ctx.arc(x + w * .46, y + h / 2, h * .21, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + w * .64, y + h / 2, h * .09, 0, 7); ctx.fill(); break;
+    case 'Israel': ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#0038b8'; ctx.fillRect(x, y + h * .12, w, h * .14); ctx.fillRect(x, y + h * .74, w, h * .14); ctx.strokeStyle = '#0038b8'; ctx.lineWidth = Math.max(2, h * .05); for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + w / 2, y + h / 2 - d * h * .2); ctx.lineTo(x + w / 2 + h * .17, y + h / 2 + d * h * .1); ctx.lineTo(x + w / 2 - h * .17, y + h / 2 + d * h * .1); ctx.closePath(); ctx.stroke(); } break;
     case 'Cazaquistão': ctx.fillStyle = '#00afca'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#fec50c'; ctx.beginPath(); ctx.arc(x + w / 2, y + h * .45, h * .2, 0, 7); ctx.fill(); break;
     default: ctx.fillStyle = '#555'; ctx.fillRect(x, y, w, h);
   }
@@ -359,6 +397,11 @@ function drawHUD(now) {
   car.forEach((s, i) => {
     const x = 50, y = 540 + i * 190;
     txt(s.label, x, y, 30, '#e8e8e8', 'left', '800');
+    const mate = st.res[s.id]?.mate;
+    if (mate) {
+      ctx.font = '800 30px ' + FONT; const lw = ctx.measureText(s.label).width;
+      ctx.save(); ctx.translate(x + lw + 18, y); fitTxt('· ao lado de ' + mate, 0, 0, 28, 560 - lw, YEL, 'left'); ctx.restore();
+    }
     const v = valueOf(s.id); const sc = pop(s.id, now);
     ctx.save(); ctx.translate(x + 200, y + 78); ctx.scale(sc, sc);
     rr(-200, -48, 400, 96, 22);
@@ -438,7 +481,7 @@ function drawLive(now) {
     ctx.globalAlpha = 1;
   }
   // gravando
-  if (rec && rec.state === 'recording' && Math.floor(now / 500) % 2) { ctx.fillStyle = '#e0262b'; ctx.beginPath(); ctx.arc(70, 183, 14, 0, 7); ctx.fill(); }
+  if (isRec() && Math.floor(now / 500) % 2) { ctx.fillStyle = '#e0262b'; ctx.beginPath(); ctx.arc(70, 183, 14, 0, 7); ctx.fill(); }
 }
 
 // iPhone Pro roda a tela a 120 Hz: sem limite, o filtro desenhava 4x mais que o vídeo precisa (30 fps)
@@ -460,17 +503,183 @@ function frame(now) {
   }
   mctx.drawImage(hud, 0, 0);
   drawLive(now);
+  if (crec) crec.frame(now);
 }
 
 // ---------- gravação ----------
-let rec = null, chunks = [], lastUrl = null;
+// O TikTok travava o vídeo do MediaRecorder do iPhone: ele sai com quadros em ritmo irregular e
+// MP4 fragmentado. Onde der (Safari/Chrome novos), o filtro codifica cada quadro ele mesmo
+// (WebCodecs): 30 fps cravados, quadro-chave a cada 1 s e MP4 comum, com o índice no começo.
+let rec = null, crec = null, chunks = [], lastUrl = null;
 const bRec = document.getElementById('bRec'), bDl = document.getElementById('bDl');
+const isRec = () => !!crec || (rec && rec.state === 'recording');
 function pickMime() {
   const c = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   return c.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
 }
-function startRec() {
-  sfx.init();
+function recDone(blob, ext) {
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  lastUrl = URL.createObjectURL(blob);
+  bDl.href = lastUrl; bDl.download = `carreira-cs2-${Date.now()}.${ext}`; bDl.classList.remove('hide');
+  bRec.textContent = '● Gravar'; bRec.classList.remove('on');
+  toast(ext === 'webm' ? 'Vídeo pronto (webm). O Instagram aceita, mas se der erro converta para mp4.' : 'Vídeo pronto.');
+}
+
+// ---- MP4 simples (ftyp + moov + mdat), sem fragmentos
+const u8 = (...n) => new Uint8Array(n);
+const u16 = (n) => u8(n >> 8 & 255, n & 255);
+const u32 = (n) => u8(n >>> 24 & 255, n >> 16 & 255, n >> 8 & 255, n & 255);
+const str = (t) => new Uint8Array([...t].map(c => c.charCodeAt(0)));
+const cat = (parts) => { let n = 0; for (const p of parts) n += p.length; const o = new Uint8Array(n); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o; };
+const box = (type, ...parts) => { const body = cat(parts); return cat([u32(body.length + 8), str(type), body]); };
+const full = (type, v, flags, ...parts) => box(type, u8(v, flags >> 16 & 255, flags >> 8 & 255, flags & 255), ...parts);
+const MATRIX = cat([u32(0x10000), u32(0), u32(0), u32(0), u32(0x10000), u32(0), u32(0), u32(0), u32(0x40000000)]);
+const zeros = (n) => new Uint8Array(n);
+function desc(tag, body) { return cat([u8(tag, body.length), body]); }
+function buildMp4(v, a) {
+  // v: {w,h,avcC,samples:[{data,key}],ts}; a: {sr,ch,asc,samples:[{data}]} ou null. Amostras intercaladas por tempo.
+  const VT = 90000, VD = 3000; // 30 fps
+  // áudio nunca passa do fim do vídeo (sobra do buffer do microfone)
+  if (a) a = { ...a, samples: a.samples.slice(0, Math.ceil(v.samples.length / 30 * a.sr / 1024)) };
+  const order = [];
+  let ai = 0;
+  v.samples.forEach((sm, i) => {
+    const tv = i * VD / VT;
+    while (a && ai < a.samples.length && ai * 1024 / a.sr <= tv) order.push(['a', ai++]);
+    order.push(['v', i]);
+  });
+  while (a && ai < a.samples.length) order.push(['a', ai++]);
+  const vDur = v.samples.length * VD, aDur = a ? a.samples.length * 1024 : 0;
+  const movDur = Math.round(Math.max(vDur / VT, a ? aDur / a.sr : 0) * 1000);
+  const offs = { v: [], a: [] };
+  const make = () => {
+    const dinf = box('dinf', full('dref', 0, 0, u32(1), full('url ', 0, 1)));
+    const vstbl = box('stbl',
+      full('stsd', 0, 0, u32(1), box('avc1', zeros(6), u16(1), zeros(16), u16(v.w), u16(v.h), u32(0x480000), u32(0x480000), u32(0), u16(1), zeros(32), u16(0x18), u16(0xffff), box('avcC', v.avcC))),
+      full('stts', 0, 0, u32(1), u32(v.samples.length), u32(VD)),
+      full('stss', 0, 0, u32(v.samples.filter(x => x.key).length), ...v.samples.map((x, i) => x.key ? u32(i + 1) : null).filter(Boolean)),
+      full('stsc', 0, 0, u32(1), u32(1), u32(1), u32(1)),
+      full('stsz', 0, 0, u32(0), u32(v.samples.length), ...v.samples.map(x => u32(x.data.length))),
+      full('stco', 0, 0, u32(v.samples.length), ...v.samples.map((x, i) => u32(offs.v[i] || 0))));
+    const vtrak = box('trak',
+      full('tkhd', 0, 3, u32(0), u32(0), u32(1), u32(0), u32(movDur), zeros(8), u16(0), u16(0), u16(0), u16(0), MATRIX, u32(v.w << 16), u32(v.h << 16)),
+      box('mdia', full('mdhd', 0, 0, u32(0), u32(0), u32(VT), u32(vDur), u16(0x55c4), u16(0)),
+        full('hdlr', 0, 0, u32(0), str('vide'), zeros(12), str('VideoHandler'), u8(0)),
+        box('minf', full('vmhd', 0, 1, zeros(8)), dinf, vstbl)));
+    let atrak = new Uint8Array(0);
+    if (a) {
+      const esds = full('esds', 0, 0, desc(3, cat([u16(2), u8(0),
+        desc(4, cat([u8(0x40, 0x15), u8(0, 0, 0), u32(128000), u32(128000), desc(5, a.asc)])),
+        desc(6, u8(2))])));
+      const astbl = box('stbl',
+        full('stsd', 0, 0, u32(1), box('mp4a', zeros(6), u16(1), zeros(8), u16(a.ch), u16(16), u16(0), u16(0), u32(a.sr << 16), esds)),
+        full('stts', 0, 0, u32(1), u32(a.samples.length), u32(1024)),
+        full('stsc', 0, 0, u32(1), u32(1), u32(1), u32(1)),
+        full('stsz', 0, 0, u32(0), u32(a.samples.length), ...a.samples.map(x => u32(x.data.length))),
+        full('stco', 0, 0, u32(a.samples.length), ...a.samples.map((x, i) => u32(offs.a[i] || 0))));
+      atrak = box('trak',
+        full('tkhd', 0, 3, u32(0), u32(0), u32(2), u32(0), u32(movDur), zeros(8), u16(0), u16(1), u16(0x100), u16(0), MATRIX, u32(0), u32(0)),
+        box('mdia', full('mdhd', 0, 0, u32(0), u32(0), u32(a.sr), u32(aDur), u16(0x55c4), u16(0)),
+          full('hdlr', 0, 0, u32(0), str('soun'), zeros(12), str('SoundHandler'), u8(0)),
+          box('minf', full('smhd', 0, 0, zeros(4)), dinf, astbl)));
+    }
+    const mvhd = full('mvhd', 0, 0, u32(0), u32(0), u32(1000), u32(movDur), u32(0x10000), u16(0x100), zeros(10), MATRIX, zeros(24), u32(a ? 3 : 2));
+    return box('moov', mvhd, vtrak, atrak);
+  };
+  const ftyp = box('ftyp', str('isom'), u32(512), str('isom'), str('iso2'), str('avc1'), str('mp41'));
+  const moovSize = make().length;
+  let p = ftyp.length + moovSize + 8;
+  for (const [k, i] of order) { const sm = k === 'v' ? v.samples[i] : a.samples[i]; offs[k][i] = p; p += sm.data.length; }
+  const moov = make();
+  const mdatParts = order.map(([k, i]) => (k === 'v' ? v.samples[i] : a.samples[i]).data);
+  let mdatLen = 8; for (const d of mdatParts) mdatLen += d.length;
+  return new Blob([ftyp, moov, u32(mdatLen), str('mdat'), ...mdatParts], { type: 'video/mp4' });
+}
+function ascFor(sr, ch) { // AudioSpecificConfig AAC-LC
+  const idx = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000].indexOf(sr);
+  return u8((2 << 3) | (idx >> 1), ((idx & 1) << 7) | (ch << 3));
+}
+
+// baseline primeiro: não tem quadro B, então a ordem de saída é a ordem de exibição (o MP4 aqui não leva ctts)
+const VCODECS = ['avc1.42e028', 'avc1.4d0028', 'avc1.640028'];
+async function codecSupport() {
+  if (!window.VideoEncoder || !window.VideoFrame) return null;
+  for (const codec of VCODECS) {
+    const cfg = { codec, width: W, height: H, bitrate: 8_000_000, framerate: 30, avc: { format: 'avc' } };
+    try { if ((await VideoEncoder.isConfigSupported(cfg)).supported) {
+      let acfg = null;
+      if (window.AudioEncoder && window.AudioData) {
+        const ac = { codec: 'mp4a.40.2', sampleRate: AC.sampleRate, numberOfChannels: 1, bitrate: 128000 };
+        try { if ((await AudioEncoder.isConfigSupported(ac)).supported) acfg = ac; } catch (e) { }
+      }
+      return { vcfg: cfg, acfg };
+    } } catch (e) { }
+  }
+  return null;
+}
+
+async function startCodecRec(sup) {
+  const v = { w: W, h: H, avcC: null, samples: [] };
+  const a = sup.acfg ? { sr: AC.sampleRate, ch: 1, asc: ascFor(AC.sampleRate, 1), samples: [] } : null;
+  let failed = false;
+  const venc = new VideoEncoder({
+    output: (ch, meta) => { if (meta?.decoderConfig?.description && !v.avcC) v.avcC = new Uint8Array(meta.decoderConfig.description); const d = new Uint8Array(ch.byteLength); ch.copyTo(d); v.samples.push({ data: d, key: ch.type === 'key' }); },
+    error: (e) => { failed = true; console.error(e); },
+  });
+  venc.configure({ ...sup.vcfg, latencyMode: sup.vcfg.codec.startsWith('avc1.42') ? 'quality' : 'realtime' });
+  let aenc = null, proc = null, bus = null, micSrc = null, sent = 0;
+  if (a) {
+    aenc = new AudioEncoder({
+      output: (ch, meta) => { if (meta?.decoderConfig?.description) a.asc = new Uint8Array(meta.decoderConfig.description); const d = new Uint8Array(ch.byteLength); ch.copyTo(d); a.samples.push({ data: d }); },
+      error: (e) => { console.error(e); },
+    });
+    aenc.configure(sup.acfg);
+    // som do filtro + microfone num barramento só, lido em blocos
+    bus = AC.createGain(); master.connect(bus);
+    if (micTrack) { micSrc = AC.createMediaStreamSource(new MediaStream([micTrack])); micSrc.connect(bus); }
+    proc = AC.createScriptProcessor(4096, 1, 1);
+    const mute = AC.createGain(); mute.gain.value = 0; proc.connect(mute); mute.connect(AC.destination);
+    proc.onaudioprocess = (e) => {
+      if (!crec) return;
+      const pcm = new Float32Array(e.inputBuffer.getChannelData(0));
+      aenc.encode(new AudioData({ format: 'f32-planar', sampleRate: AC.sampleRate, numberOfFrames: pcm.length, numberOfChannels: 1, timestamp: Math.round(sent / AC.sampleRate * 1e6), data: pcm }));
+      sent += pcm.length;
+    };
+    bus.connect(proc);
+  }
+  const t0 = performance.now();
+  let n = 0;
+  crec = {
+    // ritmo fixo: se o celular atrasou um quadro, repete o último para o vídeo não acelerar nem dessincronizar
+    frame(now) {
+      if (failed) return;
+      const want = Math.floor((now - t0) / (1000 / 30)) + 1;
+      // nunca pula: o número de quadros sempre bate com o tempo real (e com o áudio)
+      while (n < want) {
+        const vf = new VideoFrame(cv, { timestamp: Math.round(n * 1e6 / 30), duration: Math.round(1e6 / 30) });
+        venc.encode(vf, { keyFrame: n % 30 === 0 }); vf.close(); n++;
+      }
+    },
+    async stop() {
+      this.frame(performance.now()); // completa o vídeo até o instante do PARAR
+      crec = null;
+      try {
+        if (proc) { proc.onaudioprocess = null; proc.disconnect(); bus.disconnect(); if (micSrc) micSrc.disconnect(); }
+        await venc.flush(); venc.close();
+        if (aenc) { await aenc.flush(); aenc.close(); }
+        if (failed || !v.avcC || !v.samples.length) throw new Error('codificador falhou');
+        recDone(buildMp4(v, a && a.samples.length ? a : null), 'mp4');
+      } catch (e) {
+        console.error(e);
+        bRec.textContent = '● Gravar'; bRec.classList.remove('on');
+        toast('Não deu para fechar o vídeo. Tenta gravar de novo.');
+      }
+    },
+  };
+  bRec.textContent = '■ Parar'; bRec.classList.add('on'); bDl.classList.add('hide');
+}
+
+function startMediaRec() {
   const out = cv.captureStream(30);
   const mix = AC.createMediaStreamDestination();
   master.connect(mix);
@@ -483,18 +692,26 @@ function startRec() {
   rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
   rec.onstop = () => {
     const type = rec.mimeType || mime || 'video/webm';
-    const blob = new Blob(chunks, { type });
-    if (lastUrl) URL.revokeObjectURL(lastUrl);
-    lastUrl = URL.createObjectURL(blob);
-    const ext = type.includes('mp4') ? 'mp4' : 'webm';
-    bDl.href = lastUrl; bDl.download = `carreira-cs2-${Date.now()}.${ext}`; bDl.classList.remove('hide');
-    bRec.textContent = '● Gravar'; bRec.classList.remove('on');
-    toast(ext === 'webm' ? 'Vídeo pronto (webm). O Instagram aceita, mas se der erro converta para mp4.' : 'Vídeo pronto.');
+    recDone(new Blob(chunks, { type }), type.includes('mp4') ? 'mp4' : 'webm');
   };
-  rec.start(500);
+  rec.start(); // sem fatias: arquivo inteiro de uma vez (menos fragmentado)
   bRec.textContent = '■ Parar'; bRec.classList.add('on'); bDl.classList.add('hide');
 }
-function toggleRec() { if (rec && rec.state === 'recording') rec.stop(); else startRec(); }
+let recBusy = false;
+async function startRec() {
+  if (recBusy) return; recBusy = true;
+  try {
+    sfx.init();
+    if (AC.state === 'suspended') await AC.resume();
+    const sup = new URLSearchParams(location.search).has('mr') ? null : await codecSupport();
+    if (sup) await startCodecRec(sup); else startMediaRec();
+  } finally { recBusy = false; }
+}
+function toggleRec() {
+  if (crec) { bRec.textContent = 'Finalizando...'; crec.stop(); }
+  else if (rec && rec.state === 'recording') rec.stop();
+  else startRec();
+}
 
 // ---------- controles ----------
 let toastT = 0;
